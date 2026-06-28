@@ -1,0 +1,197 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* 60% Dominant (Backgrounds) */
+  --background: #0D3A35;
+  --foreground: #FBF6F0;
+  
+  /* 30% Secondary (Cards, Surfaces) */
+  --card: #276152;
+  --card-foreground: #FBF6F0;
+  --popover: #276152;
+  --popover-foreground: #FBF6F0;
+  --secondary: #276152;
+  --secondary-foreground: #FBF6F0;
+  --muted: #276152;
+  --muted-foreground: #B1B7AB;
+  --accent: #276152;
+  --accent-foreground: #FBF6F0;
+  --border: #276152;
+  --input: #276152;
+
+  /* 10% Accent (Primary elements, highlights) */
+  --primary: #B1B7AB;
+  --primary-foreground: #0D3A35;
+  --primary-glow: #B1B7AB;
+  --accent-pink: #B1B7AB;
+  --accent-cyan: #276152;
+  --ring: #B1B7AB;
+  
+  /* Gradients */
+  --gradient-hero: linear-gradient(to right, #FBF6F0 0%, #B1B7AB 50%, #276152 100%);
+  --gradient-card: linear-gradient(145deg, #276152, #0D3A35);
+  --shadow-glow: 0 0 60px #276152;
+  --shadow-elegant: 0 20px 60px -20px rgba(13, 58, 53, 0.8);
+  
+  /* Charts */
+  --chart-1: #276152;
+  --chart-2: #B1B7AB;
+  --chart-3: #FBF6F0;
+  --chart-4: #276152;
+  --chart-5: #B1B7AB;
+  
+  /* Sidebar */
+  --sidebar: #0D3A35;
+  --sidebar-foreground: #FBF6F0;
+  --sidebar-primary: #B1B7AB;
+  --sidebar-primary-foreground: #0D3A35;
+  --sidebar-accent: #276152;
+  --sidebar-accent-foreground: #FBF6F0;
+  --sidebar-border: #276152;
+  --sidebar-ring: #B1B7AB;
+}
+
+.dark {
+  /* Same values since the theme is inherently dark/rich */
+  --background: #0D3A35;
+  --foreground: #FBF6F0;
+  
+  --card: #276152;
+  --card-foreground: #FBF6F0;
+  --popover: #276152;
+  --popover-foreground: #FBF6F0;
+  --secondary: #276152;
+  --secondary-foreground: #FBF6F0;
+  --muted: #276152;
+  --muted-foreground: #B1B7AB;
+  --accent: #276152;
+  --accent-foreground: #FBF6F0;
+  --border: #276152;
+  --input: #276152;
+
+  --primary: #B1B7AB;
+  --primary-foreground: #0D3A35;
+  --ring: #B1B7AB;
+  
+  --chart-1: #276152;
+  --chart-2: #B1B7AB;
+  --chart-3: #FBF6F0;
+  --chart-4: #276152;
+  --chart-5: #B1B7AB;
+  
+  --sidebar: #0D3A35;
+  --sidebar-foreground: #FBF6F0;
+  --sidebar-primary: #B1B7AB;
+  --sidebar-primary-foreground: #0D3A35;
+  --sidebar-accent: #276152;
+  --sidebar-accent-foreground: #FBF6F0;
+  --sidebar-border: #276152;
+  --sidebar-ring: #B1B7AB;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+}
+
+@utility text-gradient {
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-hero { background: var(--gradient-hero); }
+@utility bg-gradient-card { background: var(--gradient-card); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility shadow-elegant { box-shadow: var(--shadow-elegant); }
+
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-logo-scroll { animation: logo-scroll 30s linear infinite; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@utility animate-float { animation: float-slow 6s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@utility animate-spin-slow { animation: spin-slow 40s linear infinite; }
