@@ -1,7 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "motion/react";
+import { useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { ArrowUpRight, Sparkles, Layout, Code2, Palette, Camera, Zap, Github, Instagram, Linkedin, Mail, BookOpen, GraduationCap, Award, Library } from "lucide-react";
 import portraitImg from "@/assets/portrait.jpeg";
+import sam1 from "@/assets/sam1.jpeg";
+import sam2 from "@/assets/sam2.jpeg";
+import sam3 from "@/assets/sam3.jpeg";
+import sam4 from "@/assets/sam4.jpeg";
+import sam5 from "@/assets/sam5.jpeg";
+import sam6 from "@/assets/sam6.jpeg";
+import sam7 from "@/assets/sam7.jpeg";
+import sam8 from "@/assets/sam8.jpeg";
 import { LogoLoop } from "@/components/LogoLoop";
 import { CircularGallery } from "@/components/CircularGallery";
 import { Masonry } from "@/components/Masonry";
@@ -12,8 +21,12 @@ import { BorderGlow } from "@/components/BorderGlow";
 import { InfiniteMenu } from "@/components/InfiniteMenu";
 import { SplitText } from "@/components/SplitText";
 import { ParallaxTicker } from "@/components/ParallaxTicker";
+import { ParallaxSlider } from "@/components/ParallaxSlider";
 import { PixelTransitionImage } from "@/components/PixelTransitionImage";
 import { HeroScrollStory } from "@/components/HeroScrollStory";
+import { HelixScroll } from "@/components/HelixScroll";
+import Ribbons from "@/components/Ribbons";
+import TextConvergence from "@/components/effects/text-convergence";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -89,6 +102,17 @@ const galleryItems = [
   { title: "Architecture & Travel", category: "Inspiration", image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600&auto=format&fit=crop&q=80" },
 ];
 
+const helixGalleryItems = [
+  { title: "Creative Journey", category: "Capture", image: sam1 },
+  { title: "Design Process", category: "Studio", image: sam2 },
+  { title: "Work Environment", category: "Focus", image: sam3 },
+  { title: "Project Alpha", category: "Concept", image: sam4 },
+  { title: "Team Collaboration", category: "Team", image: sam5 },
+  { title: "Architecture", category: "Inspiration", image: sam6 },
+  { title: "Urban Exploration", category: "Life", image: sam7 },
+  { title: "Minimalist Setup", category: "Workspace", image: sam8 },
+];
+
 const menuItems = [
   { label: "About", href: "#about" },
   { label: "Education", href: "#education" },
@@ -107,22 +131,35 @@ const infiniteItems = [
 ];
 
 function Index() {
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() || 0;
+    if (latest > previous && latest > 50) {
+      setHidden(true); // hide when scrolling down
+    } else if (latest < previous && latest > 50) {
+      setHidden(false); // show when scrolling up
+    } else if (latest <= 50) {
+      setHidden(false); // always show at top
+    }
+  });
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Nav */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/40">
+      <motion.header
+        initial={false}
+        animate={{ y: hidden ? "-100%" : 0 }}
+        transition={{ duration: 0.3 }}
+        className="fixed inset-x-0 top-0 z-50 border-b border-border/40"
+      >
         <div className="absolute inset-0 -z-10 bg-background/60 backdrop-blur-xl" />
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <a href="#top" className="flex items-center gap-2 text-lg font-bold tracking-tight">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-hero text-primary-foreground">S</span>
             Sameer Dube
           </a>
-          {/*<div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-            <a href="#work" className="transition-colors hover:text-foreground">Work</a>
-            <a href="#process" className="transition-colors hover:text-foreground">Process</a>
-            <a href="#gallery" className="transition-colors hover:text-foreground">Gallery</a>
-            <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
-          </div>*/}
           <div className="flex items-center gap-3">
             <a href="#contact" className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-all hover:scale-105 hover:shadow-glow sm:inline-flex">
               Let's talk <ArrowUpRight className="h-4 w-4" />
@@ -130,7 +167,7 @@ function Index() {
             <StaggeredMenu items={menuItems} />
           </div>
         </nav>
-      </header>
+      </motion.header>
 
       {/* Hero 1 (Scroll Portal Zoom) */}
       <div id="top">
@@ -193,7 +230,7 @@ function Index() {
         </div>
       </section>
 
-      {/* Logo loop */}
+      {/* Logo loop 
       <section className="border-y border-border/40 bg-card/30">
         <div className="mx-auto max-w-7xl px-6 py-6">
           <p className="mb-2 text-center text-xs uppercase tracking-widest text-muted-foreground">
@@ -201,75 +238,49 @@ function Index() {
           </p>
           <LogoLoop items={brands} />
         </div>
-      </section>
+      </section> */}
+
 
       {/* Editorial About Section */}
-      <section id="about" className="relative overflow-hidden py-32 sm:py-48">
-        <div className="mx-auto max-w-[90rem] px-6">
-          <motion.h2 
+      <section id="about" className="relative py-16 sm:py-24 flex items-center justify-center min-h-[60vh] overflow-hidden">
+        {/* Blurry Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={sam8}
+            alt="Background"
+            className="h-full w-full object-cover blur-[8px] scale-110"
+          />
+          <div className="absolute inset-0 bg-black/50" /> {/* Dark overlay for readability */}
+        </div>
+
+        <div className="mx-auto max-w-6xl px-6 relative z-10 text-center">
+          <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-12 text-center font-serif text-[15vw] leading-none tracking-tight sm:mb-20 lg:text-[12rem] lowercase text-foreground"
+            className="mb-8 font-serif text-6xl sm:text-7xl lg:text-8xl leading-none tracking-tight lowercase text-white drop-shadow-xl"
           >
             about me
           </motion.h2>
 
-          <div className="grid gap-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-12 xl:gap-24 items-center">
-            {/* Left Column */}
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="space-y-6 text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed font-light lg:text-left"
-            >
-              <p>
-                Welcome to my digital space, where strategic planning meets technical execution. Dive into a curated selection of work that bridges the gap between ambitious ideas and scalable realities.
-              </p>
-              <p>
-                Explore projects that reflect my dedication to creating seamless user experiences, backed by solid project management methodologies and modern web technologies.
-              </p>
-              <p>
-                From comprehensive brand systems to complex full-stack applications, every project is built with precision, purpose, and a deep understanding of business goals.
-              </p>
-            </motion.div>
-
-            {/* Center Portrait */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto w-full max-w-sm lg:w-[350px] xl:w-[450px]"
-            >
-              <img 
-                src={portraitImg} 
-                alt="Portrait of Sameer Dube" 
-                className="relative z-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-2xl transition-transform duration-700 hover:scale-[1.02]" 
-                loading="lazy" 
-              />
-            </motion.div>
-
-            {/* Right Column */}
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="space-y-6 text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed font-light lg:text-right"
-            >
-              <p>
-                Whether I'm mapping out a project timeline or writing clean, maintainable code, my approach is always centered around delivering measurable value and solving real problems for users.
-              </p>
-              <p>
-                Feel free to immerse yourself in my journey of continuous learning and creation. I'm always open to new challenges, collaborative opportunities, and feedback that pushes the boundaries of what's possible.
-              </p>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="w-full"
+          >
+            <TextConvergence
+              text="Welcome to my digital space. I'm a Project Manager and Web Developer building high-performance interfaces that look premium and feel effortless. Let's create seamless experiences that push the boundaries of what's possible."
+              bgColor="bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl"
+              textColor="text-white/90"
+              className="py-12 md:py-20 px-6 sm:px-10"
+            />
+          </motion.div>
         </div>
       </section>
+
 
       {/* Education - ScrollStack */}
       <section id="education" className="relative mx-auto max-w-7xl px-6 py-20">
@@ -297,33 +308,20 @@ function Index() {
       {/* Interactive Typographic Scrolling Banner */}
       <ParallaxTicker />
 
-      {/* Masonry */}
-      <section id="work" className="mx-auto max-w-7xl px-6 py-32">
-        <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="text-xs uppercase tracking-widest text-primary">Assosiate Projects</span>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Things I've made <span className="text-gradient">recently.</span>
-            </h2>
-          </div>
-          <a href="#contact" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            Full archive <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
-        <Masonry items={projects} />
-      </section>
+      {/* Work - Parallax Slider */}
+      <div id="work">
+        <ParallaxSlider items={projects} />
+      </div>
 
-      {/* Circular Gallery */}
-      <section id="gallery" className="relative overflow-hidden border-y border-border/40 bg-card/30 py-44">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-16 text-center">
-            <span className="text-xs uppercase tracking-widest text-primary">Gallery</span>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Orbit through my creative journey & lifestyle.
-            </h2>
-          </div>
-          <CircularGallery items={galleryItems} />
+      {/* Helix Scroll Gallery */}
+      <section id="gallery" className="relative border-y border-border/40 bg-black pt-20">
+        <div className="mx-auto max-w-7xl px-6 text-center mb-12">
+          <span className="text-xs uppercase tracking-widest text-primary drop-shadow-md">Gallery</span>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl text-white drop-shadow-lg">
+            Orbit through my creative journey.
+          </h2>
         </div>
+        <HelixScroll items={helixGalleryItems} />
       </section>
 
       {/* Infinite Menu */}
